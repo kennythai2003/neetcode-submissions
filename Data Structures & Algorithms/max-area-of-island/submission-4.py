@@ -1,0 +1,34 @@
+class Solution:
+    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:
+        if not grid:
+            return 0
+        
+        ROWS, COLS = len(grid), len(grid[0])
+        directions = [[0, 1], [0, -1], [1, 0], [-1, 0]]
+        visited = set()
+
+        def dfs(r, c):
+            # out of bounds
+            if (r < 0 or
+                c < 0 or
+                r == ROWS or
+                c == COLS or
+                grid[r][c] == 0 or
+                (r, c) in visited
+            ):
+                return 0
+
+            visited.add((r, c))
+
+            area = 1
+            for dr, dc in directions:
+                area += dfs(r + dr, c + dc)
+
+            return area
+        
+        globalMax = 0
+        for r in range(ROWS):
+            for c in range(COLS):
+                globalMax = max(globalMax, dfs(r, c))
+        
+        return globalMax
